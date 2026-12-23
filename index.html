@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildCalc Pro — Free Truck CFT/Brass, Brick, Cement, Concrete &amp; Paint Calculator (India)</title>
+  <meta name="description" content="100% free, zero-login offline calculator for Truck &amp; Trolley CFT/Brass load, bricks, cement bags, sand, aggregate, slab concrete, paint &amp; tile estimates." />
+  <meta name="keywords" content="truck CFT calculator India, trolley brass calculator, sand bajri load calculator, brick cement calculator online, slab concrete estimator, paint tile calculator, BuildCalc Pro, Reb ToolBox" />
+  <meta name="theme-color" content="#050814" />
+  <link rel="canonical" href="https://sahilansari-ui.github.io/buildcalc/" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23050814'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='305' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='176' font-weight='900'%3EBC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BuildCalc Pro — Construction Material &amp; Truck CFT/Brass Calculator" />
+  <meta property="og:description" content="Zero login, zero OTP. Calculate dumper/trolley CFT &amp; Brass load, bricks, cement, sand, bajri, paint &amp; tiles with live visual box &amp; WhatsApp estimate slip." />
+  <meta property="og:url" content="https://sahilansari-ui.github.io/buildcalc/" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="mob-view-input">
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./" class="brand">
+        <div class="brand-logo">BC</div>
+        <div class="brand-text">
+          <strong>BuildCalc Pro</strong>
+          <span>CFT &bull; Brass &bull; Material</span>
+        </div>
+      </a>
+
+      <div class="nav-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="hi">हिंदी</option>
+          <option value="hinglish">Hinglish</option>
+        </select>
+
+        <button id="installAppBtn" type="button" class="btn btn-emerald btn-sm" style="display:none;">
+          &#11015; <span data-i18n="installApp">Install App</span>
+        </button>
+
+        <button id="historyBtn" type="button" class="btn btn-sm">
+          &#128194; <span data-i18n="savedBtn">Saved</span> <span id="historyCount" class="badge-count">0</span>
+        </button>
+
+        <div id="ecoDropdown" class="eco-dropdown">
+          <button id="ecoBtn" type="button" class="btn btn-primary btn-sm">
+            &#128640; <span data-i18n="allTools">All Tools</span> &#9662;
+          </button>
+          <div class="eco-menu" role="menu">
+            <div class="eco-title">Reb ToolBox Ecosystem</div>
+            <a class="eco-item" href="https://sahilansari-ui.github.io/" target="_blank" rel="noopener">
+              <span>&#127968; Reb ToolBox Hub</span><small>HOME</small>
+            </a>
+            <a class="eco-item" href="https://sahilansari-ui.github.io/notepress/" target="_blank" rel="noopener">
+              <span>&#128196; NotePress Pro</span><small>PDF</small>
+            </a>
+            <a class="eco-item" href="https://sahilansari-ui.github.io/sarkariphotoresizer/" target="_blank" rel="noopener">
+              <span>&#128248; Sarkari Photo Resizer</span><small>20KB</small>
+            </a>
+            <a class="eco-item" href="https://sahilansari-ui.github.io/resumebiodata/" target="_blank" rel="noopener">
+              <span>&#128188; RebResume &amp; Biodata</span><small>A4</small>
+            </a>
+            <a class="eco-item" href="https://sahilansari-ui.github.io/rebtyping/" target="_blank" rel="noopener">
+              <span>&#9000; RebTyping &amp; Calcs</span><small>WPM</small>
+            </a>
+            <a class="eco-item" href="https://t.me/rebtoolbox_in" target="_blank" rel="noopener">
+              <span>&#9992; Join Telegram</span><small>FREE</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HERO TERMINAL & 4 CALC TABS ==================== -->
+    <section class="hero-strip">
+      <div class="laser-rail"></div>
+      <div class="strip-top">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden;">
+          <div class="rgb-dots"><i class="rgb-dot r"></i><i class="rgb-dot g"></i><i class="rgb-dot b"></i></div>
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">$ buildcalc-pro --units cft,brass,cum --offline<span class="cursor"></span></span>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:6px;color:#86efac;font-weight:700;flex-shrink:0;">
+          <i class="radar-dot"></i> ZERO OTP
+        </span>
+      </div>
+
+      <div class="strip-body">
+        <div class="hero-copy">
+          <h1><span data-i18n="heroTitlePre">Smart Construction</span> <span class="grad">Material &amp; Load</span> <span data-i18n="heroTitlePost">Estimator</span></h1>
+          <p data-i18n="heroSub">Instant approximate calculation for Dumper/Trolley CFT &amp; Brass, Bricks, Cement, Sand, Aggregate, Concrete Slab, Paint &amp; Tiles — printable slip &amp; WhatsApp ready.</p>
+        </div>
+
+        <div class="calc-tabs" role="tablist" aria-label="Calculator Type">
+          <button type="button" class="calc-tab active" data-calc="truck">
+            <span class="tab-ico">&#128666;</span>
+            <span><span data-i18n="tabTruck">Truck / Trolley</span><small>CFT &bull; Brass &bull; m&sup3;</small></span>
+          </button>
+          <button type="button" class="calc-tab" data-calc="wall">
+            <span class="tab-ico">&#129521;</span>
+            <span><span data-i18n="tabWall">Brick Wall</span><small>Bricks &bull; Mortar</small></span>
+          </button>
+          <button type="button" class="calc-tab" data-calc="slab">
+            <span class="tab-ico">&#127959;</span>
+            <span><span data-i18n="tabSlab">Slab / Roof</span><small>Cement &bull; Sand &bull; Agg</small></span>
+          </button>
+          <button type="button" class="calc-tab" data-calc="finish">
+            <span class="tab-ico">&#127912;</span>
+            <span><span data-i18n="tabFinish">Paint &amp; Tile</span><small>Putty &bull; Litre &bull; Sq.ft</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MOBILE VIEW SWITCH ==================== -->
+    <div class="mobile-tabs">
+      <button type="button" class="mob-tab active" data-view="input">&#9998; <span data-i18n="mobInput">1. Enter Size &amp; Rate</span></button>
+      <button type="button" class="mob-tab" data-view="result">&#128202; <span data-i18n="mobResult">2. Live Result &amp; Slip</span></button>
+    </div>
+
+    <!-- ==================== MAIN SPLIT WORKSPACE ==================== -->
+    <div class="workspace">
+
+      <!-- LEFT COLUMN: INPUT PANELS -->
+      <div class="editor-col">
+
+        <!-- ====== PANE 1: TRUCK / TROLLEY LOAD (CFT / BRASS / m3) ====== -->
+        <div id="pane-truck" class="calc-pane active">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>&#128666; <span data-i18n="truckHead">Truck / Tractor Trolley Measurement</span></h2>
+            </div>
+            <div class="panel-body">
+              <div class="preset-row" aria-label="Vehicle Presets">
+                <button type="button" class="preset-chip" data-preset="pickup">Chota Hathi (7&times;4.5&times;1.5)</button>
+                <button type="button" class="preset-chip active" data-preset="trolley">Trolley (10&times;6&times;2.5)</button>
+                <button type="button" class="preset-chip" data-preset="tipper6">6-Whl Tipper (16&times;7&times;4)</button>
+                <button type="button" class="preset-chip" data-preset="dumper10">10-Whl Dumper (20&times;7.5&times;5.5)</button>
+                <button type="button" class="preset-chip" data-preset="hyva12">12-Whl Hyva (22&times;7.5&times;6.5)</button>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label data-i18n="lblLength">Length (L)</label>
+                  <div class="dual-input">
+                    <div class="unit-wrap"><input id="trLenFt" type="number" min="0" step="0.5" value="10" /><span class="unit-tag">ft</span></div>
+                    <div class="unit-wrap"><input id="trLenIn" type="number" min="0" max="11.9" step="0.5" value="0" /><span class="unit-tag">in</span></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label data-i18n="lblWidth">Width (W)</label>
+                  <div class="dual-input">
+                    <div class="unit-wrap"><input id="trWidFt" type="number" min="0" step="0.5" value="6" /><span class="unit-tag">ft</span></div>
+                    <div class="unit-wrap"><input id="trWidIn" type="number" min="0" max="11.9" step="0.5" value="0" /><span class="unit-tag">in</span></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label data-i18n="lblHeight">Load Height (H)</label>
+                  <div class="dual-input">
+                    <div class="unit-wrap"><input id="trHeiFt" type="number" min="0" step="0.5" value="2" /><span class="unit-tag">ft</span></div>
+                    <div class="unit-wrap"><input id="trHeiIn" type="number" min="0" max="11.9" step="0.5" value="6" /><span class="unit-tag">in</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="trMat" data-i18n="lblMaterial">Material Type</label>
+                  <select id="trMat">
+                    <option value="sand">River Sand / Ret (RBM)</option>
+                    <option value="bajri">Crushed Bajri / Aggregate (20mm)</option>
+                    <option value="dust">Stone Dust / Grit</option>
+                    <option value="soil">Soil / Mitti Filling</option>
+                    <option value="rubble">Boulder / Stone Rubble</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="trAdjIn" data-i18n="lblAdjust">Heap (+) / Short (-) Inches</label>
+                  <input id="trAdjIn" type="number" step="0.5" value="0" />
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="trRate" data-i18n="lblRate">Rate (&#8377;)</label>
+                  <input id="trRate" type="number" min="0" step="1" value="55" />
+                </div>
+                <div class="field">
+                  <label for="trRateUnit" data-i18n="lblRatePer">Per Unit</label>
+                  <select id="trRateUnit">
+                    <option value="cft" selected>Per CFT (ft&sup3;)</option>
+                    <option value="brass">Per Brass (100 CFT)</option>
+                    <option value="cum">Per m&sup3; (Cubic M)</option>
+                    <option value="ton">Per Ton (Approx)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="trTrips" data-i18n="lblTrips">Trips / Loads</label>
+                  <input id="trTrips" type="number" min="1" step="1" value="1" />
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="trExtra" data-i18n="lblExtra">Transport / Unloading (&#8377;)</label>
+                  <input id="trExtra" type="number" min="0" step="10" value="0" />
+                </div>
+                <div class="field">
+                  <label for="trDensity" data-i18n="lblDensity">Approx. Density (kg/m&sup3;)</label>
+                  <input id="trDensity" type="number" min="500" max="2600" step="50" value="1600" />
+                </div>
+              </div>
+
+              <div class="hint-box" data-i18n="truckHint">
+                &#128161; Formula: 1 Brass = 100 CFT &bull; 1 m&sup3; = 35.3147 CFT. Actual weight varies with moisture &amp; stone size.
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ====== PANE 2: BRICK WALL & MORTAR ====== -->
+        <div id="pane-wall" class="calc-pane">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>&#129521; <span data-i18n="wallHead">Brick Wall &amp; Mortar Estimator</span></h2>
+            </div>
+            <div class="panel-body">
+              <div class="preset-row">
+                <button type="button" class="preset-chip" data-wall="room9">10&times;10 ft (9" Wall)</button>
+                <button type="button" class="preset-chip" data-wall="part4">12&times;10 ft (4.5" Partition)</button>
+                <button type="button" class="preset-chip" data-wall="bound">50&times;6 ft (Boundary 9")</button>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="waLen" data-i18n="lblWallLen">Wall Length (ft)</label>
+                  <input id="waLen" type="number" min="1" step="0.5" value="20" />
+                </div>
+                <div class="field">
+                  <label for="waHei" data-i18n="lblWallHei">Wall Height (ft)</label>
+                  <input id="waHei" type="number" min="1" step="0.5" value="10" />
+                </div>
+                <div class="field">
+                  <label for="waThick" data-i18n="lblWallThick">Thickness</label>
+                  <select id="waThick">
+                    <option value="9" selected>9 inch (Double Brick)</option>
+                    <option value="4.5">4.5 inch (Single Brick)</option>
+                    <option value="13.5">13.5 inch (Heavy Wall)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="waOpen" data-i18n="lblOpenings">Doors/Win (sq.ft)</label>
+                  <input id="waOpen" type="number" min="0" step="1" value="21" />
+                </div>
+                <div class="field">
+                  <label for="waBrick" data-i18n="lblBrickSize">Brick / Block Type</label>
+                  <select id="waBrick">
+                    <option value="std" selected>Standard Red (9&times;4.5&times;3")</option>
+                    <option value="mod">Modular (190&times;90&times;90 mm)</option>
+                    <option value="aac">AAC Block (24&times;8&times;8")</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="waMix" data-i18n="lblMortar">Mortar Ratio</label>
+                  <select id="waMix">
+                    <option value="4">1:4 (Strong)</option>
+                    <option value="5">1:5 (Medium)</option>
+                    <option value="6" selected>1:6 (Standard)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="waWaste" data-i18n="lblWastage">Breakage / Wastage (%)</label>
+                  <input id="waWaste" type="number" min="0" max="25" step="1" value="5" />
+                </div>
+                <div class="field">
+                  <label for="waRateBrick" data-i18n="lblRateBrick">Brick Rate (&#8377; / Unit)</label>
+                  <input id="waRateBrick" type="number" min="0" step="0.5" value="8" />
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="waRateCement" data-i18n="lblRateCement">Cement Rate (&#8377; / 50kg Bag)</label>
+                  <input id="waRateCement" type="number" min="0" step="5" value="390" />
+                </div>
+                <div class="field">
+                  <label for="waRateSand" data-i18n="lblRateSand">Sand Rate (&#8377; / CFT)</label>
+                  <input id="waRateSand" type="number" min="0" step="1" value="55" />
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ====== PANE 3: SLAB / ROOF / FLOOR CONCRETE ====== -->
+        <div id="pane-slab" class="calc-pane">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>&#127959; <span data-i18n="slabHead">Roof / Slab / Floor Concrete</span></h2>
+            </div>
+            <div class="panel-body">
+              <div class="preset-row">
+                <button type="button" class="preset-chip" data-slab="small">10&times;12 ft (5" Slab)</button>
+                <button type="button" class="preset-chip" data-slab="mid">20&times;30 ft (5" Slab)</button>
+                <button type="button" class="preset-chip" data-slab="big">30&times;40 ft (6" Slab)</button>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="slLen" data-i18n="lblSlabLen">Length (ft)</label>
+                  <input id="slLen" type="number" min="1" step="0.5" value="20" />
+                </div>
+                <div class="field">
+                  <label for="slWid" data-i18n="lblSlabWid">Width (ft)</label>
+                  <input id="slWid" type="number" min="1" step="0.5" value="15" />
+                </div>
+                <div class="field">
+                  <label for="slThick" data-i18n="lblSlabThick">Thickness (in)</label>
+                  <input id="slThick" type="number" min="1" max="36" step="0.5" value="5" />
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="slGrade" data-i18n="lblMixGrade">Concrete Mix Ratio</label>
+                  <select id="slGrade">
+                    <option value="m10">M10 (1 : 3 : 6) PCC / Base</option>
+                    <option value="m15">M15 (1 : 2 : 4) Floor / Pathway</option>
+                    <option value="m20" selected>M20 (1 : 1.5 : 3) Standard Slab</option>
+                    <option value="m25">M25 (1 : 1 : 2) Heavy Column/Slab</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="slWaste" data-i18n="lblWasteShort">Wastage / Allowance (%)</label>
+                  <input id="slWaste" type="number" min="0" max="20" step="1" value="5" />
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <label><input id="slSteelToggle" type="checkbox" checked /> <span data-i18n="lblAddSteel">Include Approx. Steel / Sariya</span></label>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="slSteelKg" data-i18n="lblSteelKg">Steel Thumb Rule (kg / m&sup3;)</label>
+                  <input id="slSteelKg" type="number" min="0" max="200" step="5" value="80" />
+                </div>
+                <div class="field">
+                  <label for="slRateSteel" data-i18n="lblRateSteel">Steel Rate (&#8377; / kg)</label>
+                  <input id="slRateSteel" type="number" min="0" step="1" value="68" />
+                </div>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="slRateCement">Cement (&#8377;/Bag)</label>
+                  <input id="slRateCement" type="number" min="0" step="5" value="390" />
+                </div>
+                <div class="field">
+                  <label for="slRateSand">Sand (&#8377;/CFT)</label>
+                  <input id="slRateSand" type="number" min="0" step="1" value="55" />
+                </div>
+                <div class="field">
+                  <label for="slRateAgg">Bajri (&#8377;/CFT)</label>
+                  <input id="slRateAgg" type="number" min="0" step="1" value="48" />
+                </div>
+              </div>
+
+              <div class="hint-box" data-i18n="slabHint">
+                &#9888; Dry volume factor 1.54 applied. Actual structural steel design should be confirmed by a civil engineer.
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ====== PANE 4: PAINT & TILE ESTIMATOR ====== -->
+        <div id="pane-finish" class="calc-pane">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>&#127912; <span data-i18n="finishHead">Room Paint, Putty &amp; Floor Tile</span></h2>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label for="fnType" data-i18n="lblEstMode">Estimate Type</label>
+                <select id="fnType">
+                  <option value="both" selected>Both (Paint + Putty + Floor Tiles)</option>
+                  <option value="paint">Paint &amp; Putty Only (Walls + Ceiling)</option>
+                  <option value="tile">Floor Tiles Only</option>
+                </select>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="fnLen" data-i18n="lblRoomLen">Room Len (ft)</label>
+                  <input id="fnLen" type="number" min="1" step="0.5" value="12" />
+                </div>
+                <div class="field">
+                  <label for="fnWid" data-i18n="lblRoomWid">Room Wid (ft)</label>
+                  <input id="fnWid" type="number" min="1" step="0.5" value="10" />
+                </div>
+                <div class="field">
+                  <label for="fnHei" data-i18n="lblRoomHei">Height (ft)</label>
+                  <input id="fnHei" type="
