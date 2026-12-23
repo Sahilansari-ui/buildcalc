@@ -1,0 +1,19 @@
+{
+  "name": "BuildCalc Pro — Construction Material & Truck Load Calculator",
+  "short_name": "BuildCalc Pro",
+  "description": "Free offline-ready calculator for Truck/Trolley CFT & Brass load, bricks, cement, sand, plaster, paint & tiles estimate.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23050814'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2338bdf8' stroke-width='16'/%3E%3Ctext x='256' y='305' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='176' font-weight='900'%3EBC%3C/text%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
