@@ -1,9 +1,9 @@
-const CACHE_NAME = "buildcalc-pro-v2";
+const CACHE_NAME = "buildcalc-pro-v2.1";
 const ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
-  "./app.js",
+  "./style.css?v=2.1",
+  "./app.js?v=2.1",
   "./manifest.json"
 ];
 
