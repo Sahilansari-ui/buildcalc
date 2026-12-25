@@ -1,6 +1,6 @@
 /* =====================================================================
-   BuildCalc Pro v2 — Core Calculator, Daily Dashboard & Visual Engine
-   Zero login • Private localStorage • Light/Dark Mode • EN/HI/Hinglish
+   BuildCalc Pro v2.1 — Calculator, Daily Dashboard & Plain-Words Engine
+   Quintal/Ton/Brass/CFT/m³ • Indian DD/MM/YYYY Dates • EN / HI / Hinglish
    ===================================================================== */
 (function () {
   "use strict";
@@ -11,7 +11,7 @@
 
   const CFT_PER_CUM = 35.3147;
   const CFT_PER_BRASS = 100;
-  const CEMENT_BAG_CUM = 0.0347; // ~50 kg bag volume
+  const CEMENT_BAG_CUM = 0.0347; // ~50 kg cement bag volume
 
   let activePage = "calc";
   let activeCalc = "truck";
@@ -63,11 +63,11 @@
   };
 
   const MATERIAL_INFO = {
-    sand:   { label: "River Sand / Ret (RBM)", density: 1600, top: "#fcd34d", left: "#f59e0b", right: "#b45309" },
-    bajri:  { label: "Aggregate / Bajri (20mm)", density: 1550, top: "#cbd5e1", left: "#64748b", right: "#334155" },
-    dust:   { label: "Stone Dust / Grit", density: 1700, top: "#7dd3fc", left: "#0ea5e9", right: "#0369a1" },
-    soil:   { label: "Soil / Earth Filling", density: 1450, top: "#d97706", left: "#92400e", right: "#451a03" },
-    rubble: { label: "Stone / Boulder Rubble", density: 1800, top: "#94a3b8", left: "#475569", right: "#1e293b" }
+    sand:   { label: "River Sand / Ret (RBM)", short: "sand / ret", density: 1600, top: "#fcd34d", left: "#f59e0b", right: "#b45309" },
+    bajri:  { label: "Aggregate / Bajri (20mm)", short: "bajri", density: 1550, top: "#cbd5e1", left: "#64748b", right: "#334155" },
+    dust:   { label: "Stone Dust / Grit", short: "stone dust", density: 1700, top: "#7dd3fc", left: "#0ea5e9", right: "#0369a1" },
+    soil:   { label: "Soil / Earth Filling", short: "soil / mitti", density: 1450, top: "#d97706", left: "#92400e", right: "#451a03" },
+    rubble: { label: "Stone / Boulder Rubble", short: "stone / patthar", density: 1800, top: "#94a3b8", left: "#475569", right: "#1e293b" }
   };
 
   const CONCRETE_GRADES = {
@@ -101,186 +101,225 @@
   const I18N = {
     en: {
       brandSub: "Material & Load Estimator",
-      installApp: "Install App",
-      allTools: "All Tools",
+      installApp: "Install",
+      allTools: "Tools",
       navCalc: "Calculators",
-      navDash: "Daily Dashboard",
-      navGuide: "Guide & Formulas",
-      navLegal: "About & Legal",
+      navDash: "Dashboard",
+      navGuide: "Guide",
+      navLegal: "Legal",
       heroTitle: "Simple Construction Material & Truck Load Calculator",
-      heroSub: "Pick a calculator below, enter your size & market rate, and get an instant approximate material estimate, visual preview, printable slip & WhatsApp summary.",
+      heroSub: "Choose a calculator below, enter your size & local rate, and get an instant approximate estimate in plain language — ready to save, print or share on WhatsApp.",
       savedToday: "saved today",
+      openDashLink: "Open Dashboard →",
       tabTruck: "Truck / Trolley",
+      subTruck: "CFT, Brass & Quintal",
       tabWall: "Brick Wall",
+      subWall: "Bricks, cement & sand",
       tabSlab: "Slab / Roof",
+      subSlab: "Concrete & steel",
       tabFinish: "Paint & Tile",
-      jumpResult: "View Live Calculation & Slip ↓",
+      subFinish: "Putty, paint & floor",
+      jumpResult: "View Live Result & Slip ↓",
       truckHead: "Truck / Trolley Measurements",
-      lblQuickPreset: "Quick Vehicle Size (Optional — tap to auto-fill)",
+      lblQuickPreset: "Quick Vehicle Size (optional — tap to auto-fill)",
       lblLength: "Length (L)",
       lblWidth: "Width (W)",
       lblHeight: "Load Height (H)",
+      lblInside: "Inside body",
+      lblLevel: "Material level",
       lblMaterial: "Material Type",
-      lblAdjust: "Heap (+) or Short (−) in Inches",
+      lblTrips: "Number of Trips",
       lblRate: "Rate (₹)",
       lblRatePer: "Price Unit",
-      lblTrips: "Number of Trips",
-      lblExtra: "Transport / Unloading (₹)",
+      lblExtra: "Transport / Unloading Charge (₹, optional)",
+      advSettings: "Advanced Settings (Heap & Weight Density)",
+      lblAdjust: "Heap (+) or Short (−) Inches",
       lblDensity: "Approx. Density (kg/m³)",
-      truckHint: "Quick Tip: 1 Brass = 100 CFT • 1 m³ = 35.3147 CFT. Weight is an estimate based on average density.",
+      truckHint: "Easy Guide: 1 Brass = 100 CFT • 1 Ton = 10 Quintal (1,000 kg). Weight shown is only an estimate — use a weighbridge for exact trade weight.",
       wallHead: "Brick Wall & Mortar Inputs",
       lblWallLen: "Wall Length (ft)",
       lblWallHei: "Wall Height (ft)",
-      lblWallThick: "Wall Thickness",
-      lblOpenings: "Doors / Windows Area (sq.ft)",
-      lblWastage: "Breakage / Wastage (%)",
+      lblWallThick: "Thickness",
+      lblOpenings: "Doors / Windows (sq.ft)",
       lblBrickSize: "Brick / Block Type",
-      lblMortar: "Mortar Mix (Cement : Sand)",
       lblRateBrick: "Brick (₹/pc)",
       lblRateCement: "Cement (₹/bag)",
       lblRateSand: "Sand (₹/CFT)",
+      advWall: "Advanced Settings (Mortar Ratio & Wastage)",
+      lblMortar: "Mortar Mix (Cement : Sand)",
+      lblWastage: "Breakage / Wastage (%)",
       slabHead: "Slab / Roof / Floor Concrete",
       lblSlabLen: "Length (ft)",
       lblSlabWid: "Width (ft)",
       lblSlabThick: "Thickness (in)",
-      lblMixGrade: "Concrete Grade (C : S : A)",
-      lblWasteShort: "Wastage Allowance (%)",
-      lblAddSteel: "Include approximate Steel / Rebar estimate",
-      lblSteelKg: "Steel Thumb Rule (kg / m³)",
-      lblRateSteel: "Steel Rate (₹ / kg)",
-      slabHint: "Important: Dry volume factor 1.54 is used for planning only. Always confirm structural steel spacing, thickness & mix grade with a qualified civil engineer.",
+      lblMixGrade: "Concrete Mix Ratio",
+      lblAddSteel: "Include approximate Steel / Sariya",
+      advSlab: "Advanced Settings (Steel Rate & Wastage)",
+      lblSteelKg: "Steel (kg/m³)",
+      lblRateSteel: "Steel (₹/kg)",
+      lblWasteShort: "Waste (%)",
+      slabHint: "Important: For roof/slab work, steel spacing & thickness must be verified by a qualified civil engineer before casting.",
       finishHead: "Room Paint, Putty & Floor Tile",
       lblEstMode: "What do you want to calculate?",
-      lblRoomLen: "Room Len (ft)",
-      lblRoomWid: "Room Wid (ft)",
+      lblRoomLen: "Length (ft)",
+      lblRoomWid: "Width (ft)",
       lblRoomHei: "Height (ft)",
-      lblCoats: "Paint Coats",
+      advFinish: "Advanced Settings (Tile Size, Coats & Openings)",
       lblTileSize: "Tile Size",
+      lblCoats: "Paint Coats",
       siteHead: "Optional: Add Site Name, Party & Vehicle No.",
-      btnSave: "Save to Dashboard",
-      btnPdf: "Print / PDF"
+      btnSave: "Save",
+      btnCopy: "Copy",
+      btnPdf: "Print / PDF",
+      btnShareApp: "Share App"
     },
     hi: {
-      brandSub: "मटेरियल व लोड कैलकुलेटर",
-      installApp: "ऐप इंस्टॉल करें",
-      allTools: "सभी टूल्स",
+      brandSub: "मटेरियल व लोड हिसाब",
+      installApp: "इंस्टॉल",
+      allTools: "टूल्स",
       navCalc: "कैलकुलेटर",
-      navDash: "दैनिक डैशबोर्ड",
-      navGuide: "गाइड व फॉर्मूले",
-      navLegal: "अबाउट व नियम",
+      navDash: "डैशबोर्ड",
+      navGuide: "गाइड",
+      navLegal: "नियम",
       heroTitle: "आसान कंस्ट्रक्शन मटेरियल और ट्रक लोड कैलकुलेटर",
-      heroSub: "नीचे कैलकुलेटर चुनें, नाप और रेट भरें, और तुरंत अनुमानित हिसाब, लाइव चित्र, प्रिंट स्लिप और व्हाट्सएप समरी पाएं।",
-      savedToday: "आज सेव किए",
+      heroSub: "नीचे काम चुनें, नाप और लोकल रेट भरें, और आसान भाषा में अनुमानित हिसाब देखें — सेव, प्रिंट या व्हाट्सएप शेयर के लिए तैयार।",
+      savedToday: "आज सेव हुए",
+      openDashLink: "डैशबोर्ड खोलें →",
       tabTruck: "ट्रक / ट्रॉली",
+      subTruck: "CFT, ब्रास व क्विंटल",
       tabWall: "ईंट दीवार",
+      subWall: "ईंट, सीमेंट व रेत",
       tabSlab: "छत / स्लैब",
-      tabFinish: "पेंट और टाइल",
+      subSlab: "कंक्रीट व सरिया",
+      tabFinish: "पेंट व टाइल",
+      subFinish: "पुट्टी, पेंट व फर्श",
       jumpResult: "लाइव रिजल्ट और स्लिप देखें ↓",
       truckHead: "ट्रक / ट्रॉली की नाप",
-      lblQuickPreset: "गाड़ी साइज जल्दी भरें (वैकल्पिक — टैप करें)",
+      lblQuickPreset: "गाड़ी साइज जल्दी भरें (टैप करें)",
       lblLength: "लंबाई (L)",
       lblWidth: "चौड़ाई (W)",
-      lblHeight: "ऊंचाई / भराई (H)",
+      lblHeight: "ऊंचाई (H)",
+      lblInside: "अंदर की बॉडी",
+      lblLevel: "माल की ऊंचाई",
       lblMaterial: "माल का प्रकार",
-      lblAdjust: "ऊपर ढेर (+) या कम (−) इंच",
-      lblRate: "रेट (₹)",
-      lblRatePer: "प्रति यूनिट",
       lblTrips: "चक्कर / ट्रिप",
-      lblExtra: "भाड़ा / अनलोडिंग (₹)",
+      lblRate: "रेट (₹)",
+      lblRatePer: "किस हिसाब से रेट",
+      lblExtra: "भाड़ा / अनलोडिंग (₹, वैकल्पिक)",
+      advSettings: "एडवांस सेटिंग्स (ऊपर ढेर व अनुमानित वजन घनत्व)",
+      lblAdjust: "ऊपर ढेर (+) या कम (−) इंच",
       lblDensity: "अनुमानित घनत्व (kg/m³)",
-      truckHint: "सूत्र: 1 ब्रास = 100 CFT • 1 m³ = 35.3147 CFT। नमी और माल के प्रकार से वजन बदल सकता है।",
+      truckHint: "आसान जानकारी: 1 ब्रास = 100 CFT • 1 टन = 10 क्विंटल (1,000 kg)। यहां दिखाया गया वजन अनुमानित है — पक्के वजन के लिए धर्म कांटा पर्ची देखें।",
       wallHead: "ईंट दीवार और मसाला विवरण",
-      lblWallLen: "दीवार लंबाई (ft)",
-      lblWallHei: "दीवार ऊंचाई (ft)",
-      lblWallThick: "दीवार मोटाई",
+      lblWallLen: "लंबाई (ft)",
+      lblWallHei: "ऊंचाई (ft)",
+      lblWallThick: "मोटाई",
       lblOpenings: "दरवाजा / खिड़की (sq.ft)",
-      lblWastage: "टूट-फूट / वेस्टेज (%)",
-      lblBrickSize: "ईंट / ब्लॉक का प्रकार",
-      lblMortar: "मसाला अनुपात (सीमेंट : रेत)",
+      lblBrickSize: "ईंट / ब्लॉक प्रकार",
       lblRateBrick: "ईंट (₹/पीस)",
-      lblRateCement: "सीमेंट (₹/बैग)",
+      lblRateCement: "सीमेंट (₹/बोरी)",
       lblRateSand: "रेत (₹/CFT)",
+      advWall: "एडवांस सेटिंग्स (मसाला अनुपात व टूट-फूट)",
+      lblMortar: "मसाला अनुपात (सीमेंट : रेत)",
+      lblWastage: "टूट-फूट / वेस्टेज (%)",
       slabHead: "छत / स्लैब / फर्श कंक्रीट",
       lblSlabLen: "लंबाई (ft)",
       lblSlabWid: "चौड़ाई (ft)",
       lblSlabThick: "मोटाई (इंच)",
-      lblMixGrade: "कंक्रीट ग्रेड (C : S : A)",
-      lblWasteShort: "वेस्टेज अनुमान (%)",
+      lblMixGrade: "कंक्रीट अनुपात",
       lblAddSteel: "अनुमानित सरिया / स्टील जोड़ें",
-      lblSteelKg: "सरिया अनुमान (kg / m³)",
-      lblRateSteel: "सरिया रेट (₹ / kg)",
-      slabHint: "महत्वपूर्ण: ड्राई वॉल्यूम फैक्टर 1.54 केवल योजना के लिए है। छत डालने से पहले सिविल इंजीनियर से सरिया डिजाइन जरूर जांचवाएं।",
-      finishHead: "कमरा पेंट, पुट्टी और फर्श टाइल",
-      lblEstMode: "आप क्या जोड़ना चाहते हैं?",
+      advSlab: "एडवांस सेटिंग्स (सरिया रेट व वेस्टेज)",
+      lblSteelKg: "सरिया (kg/m³)",
+      lblRateSteel: "सरिया (₹/kg)",
+      lblWasteShort: "वेस्टेज (%)",
+      slabHint: "जरूरी: छत या स्लैब डालने से पहले सरिया डिजाइन और मोटाई सिविल इंजीनियर से जरूर जांचवाएं।",
+      finishHead: "कमरा पेंट, पुट्टी व फर्श टाइल",
+      lblEstMode: "क्या जोड़ना चाहते हैं?",
       lblRoomLen: "लंबाई (ft)",
       lblRoomWid: "चौड़ाई (ft)",
       lblRoomHei: "ऊंचाई (ft)",
-      lblCoats: "पेंट कोट",
+      advFinish: "एडवांस सेटिंग्स (टाइल साइज, कोट व खिड़की)",
       lblTileSize: "टाइल साइज",
-      siteHead: "वैकल्पिक: साइट नाम, पार्टी और गाड़ी नंबर",
-      btnSave: "डैशबोर्ड में सेव करें",
-      btnPdf: "प्रिंट / PDF"
+      lblCoats: "पेंट कोट",
+      siteHead: "वैकल्पिक: साइट नाम, पार्टी व गाड़ी नंबर",
+      btnSave: "सेव करें",
+      btnCopy: "कॉपी",
+      btnPdf: "प्रिंट / PDF",
+      btnShareApp: "ऐप शेयर"
     },
     hinglish: {
       brandSub: "Material & Load Hisaab",
-      installApp: "App Install",
-      allTools: "All Tools",
+      installApp: "Install",
+      allTools: "Tools",
       navCalc: "Calculators",
-      navDash: "Daily Dashboard",
-      navGuide: "Guide & Formulas",
-      navLegal: "About & Legal",
+      navDash: "Dashboard",
+      navGuide: "Guide",
+      navLegal: "Legal",
       heroTitle: "Aasaan Construction Material & Truck Load Calculator",
-      heroSub: "Neeche calculator chuno, naap aur market rate bharo, aur turant approx hisaab, visual preview, print slip aur WhatsApp summary pao.",
+      heroSub: "Neeche apna kaam chuno, naap aur local rate bharo, aur seedhi bhasha mein approx hisaab dekho — save, print ya WhatsApp ke liye ready.",
       savedToday: "aaj save kiye",
+      openDashLink: "Dashboard Kholo →",
       tabTruck: "Truck / Trolley",
+      subTruck: "CFT, Brass & Quintal",
       tabWall: "Eent Deewar",
+      subWall: "Eent, cement & ret",
       tabSlab: "Chhat / Slab",
+      subSlab: "Concrete & sariya",
       tabFinish: "Paint & Tile",
+      subFinish: "Putty, paint & farsh",
       jumpResult: "Live Result aur Slip Dekho ↓",
       truckHead: "Truck / Trolley Ki Naap",
-      lblQuickPreset: "Quick Gaadi Size (Optional — tap karke auto-fill karo)",
+      lblQuickPreset: "Quick Gaadi Size (tap karke auto-fill karo)",
       lblLength: "Lambai (L)",
       lblWidth: "Chaudai (W)",
-      lblHeight: "Uchai / Load (H)",
-      lblMaterial: "Maal Ka Type",
-      lblAdjust: "Dher (+) ya Kam (−) Inch",
-      lblRate: "Rate (₹)",
-      lblRatePer: "Price Unit",
+      lblHeight: "Uchai (H)",
+      lblInside: "Body ke andar",
+      lblLevel: "Maal level",
+      lblMaterial: "Maal Type",
       lblTrips: "Trips / Chakkar",
-      lblExtra: "Bhaada / Unloading (₹)",
+      lblRate: "Rate (₹)",
+      lblRatePer: "Rate Kis Unit Par",
+      lblExtra: "Bhaada / Unloading (₹, optional)",
+      advSettings: "Advanced Settings (Dher & Weight Density)",
+      lblAdjust: "Dher (+) ya Kam (−) Inch",
       lblDensity: "Approx Density (kg/m³)",
-      truckHint: "Quick Tip: 1 Brass = 100 CFT • 1 m³ = 35.3147 CFT. Nami aur stone size se asli weight alag ho sakta hai.",
+      truckHint: "Aasaan Guide: 1 Brass = 100 CFT • 1 Ton = 10 Quintal (1,000 kg). Weight sirf andaza hai — pakke wajan ke liye dharm kanta parchi dekhein.",
       wallHead: "Eent Deewar & Masala Details",
-      lblWallLen: "Deewar Lambai (ft)",
-      lblWallHei: "Deewar Uchai (ft)",
-      lblWallThick: "Deewar Motai",
+      lblWallLen: "Lambai (ft)",
+      lblWallHei: "Uchai (ft)",
+      lblWallThick: "Motai",
       lblOpenings: "Darwaza / Khidki (sq.ft)",
-      lblWastage: "Toot-Foot / Waste (%)",
       lblBrickSize: "Eent / Block Type",
-      lblMortar: "Masala Mix (Cement : Sand)",
       lblRateBrick: "Eent (₹/pc)",
-      lblRateCement: "Cement (₹/bag)",
+      lblRateCement: "Cement (₹/bori)",
       lblRateSand: "Ret (₹/CFT)",
+      advWall: "Advanced Settings (Masala Ratio & Waste)",
+      lblMortar: "Masala Mix (Cement : Ret)",
+      lblWastage: "Toot-Foot / Waste (%)",
       slabHead: "Chhat / Slab / Farsh Concrete",
       lblSlabLen: "Lambai (ft)",
       lblSlabWid: "Chaudai (ft)",
       lblSlabThick: "Motai (inch)",
-      lblMixGrade: "Concrete Grade (C : S : A)",
-      lblWasteShort: "Wastage (%)",
+      lblMixGrade: "Concrete Ratio",
       lblAddSteel: "Approx Sariya / Steel Jodein",
-      lblSteelKg: "Sariya Rule (kg / m³)",
-      lblRateSteel: "Sariya Rate (₹ / kg)",
-      slabHint: "Zaroori: Dry volume factor 1.54 sirf planning ke liye hai. Real casting se pehle civil engineer se verify zaroor karayein.",
+      advSlab: "Advanced Settings (Sariya Rate & Waste)",
+      lblSteelKg: "Sariya (kg/m³)",
+      lblRateSteel: "Sariya (₹/kg)",
+      lblWasteShort: "Waste (%)",
+      slabHint: "Zaroori: Chhat dalne se pehle sariya design aur motai civil engineer se zaroor check karayein.",
       finishHead: "Room Paint, Putty & Floor Tile",
       lblEstMode: "Kya calculate karna hai?",
-      lblRoomLen: "Room Lambai (ft)",
-      lblRoomWid: "Room Chaudai (ft)",
+      lblRoomLen: "Lambai (ft)",
+      lblRoomWid: "Chaudai (ft)",
       lblRoomHei: "Uchai (ft)",
-      lblCoats: "Paint Coats",
+      advFinish: "Advanced Settings (Tile Size, Coats & Khidki)",
       lblTileSize: "Tile Size",
+      lblCoats: "Paint Coats",
       siteHead: "Optional: Site Name, Party & Gaadi No.",
-      btnSave: "Dashboard Mein Save",
-      btnPdf: "Print / PDF"
+      btnSave: "Save",
+      btnCopy: "Copy",
+      btnPdf: "Print / PDF",
+      btnShareApp: "Share App"
     }
   };
 
@@ -320,6 +359,14 @@
     return `${y}-${m}-${day}`;
   };
 
+  // Convert YYYY-MM-DD -> DD/MM/YYYY for Indian users
+  const formatINDate = (iso) => {
+    if (!iso || typeof iso !== "string") return "";
+    const parts = iso.split("-");
+    if (parts.length !== 3) return iso;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  };
+
   function showToast(msg) {
     const el = $("toast");
     if (!el) return;
@@ -348,12 +395,18 @@
     document.body.removeChild(ta);
   }
 
-  /* ---------- THEME (LIGHT DEFAULT / DARK TOGGLE) ---------- */
+  /* ---------- THEME (LIGHT DEFAULT / DARK TOGGLE WITH SVG) ---------- */
   function applyTheme(theme) {
     const mode = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", mode);
+
     const btn = $("themeToggleBtn");
-    if (btn) btn.textContent = mode === "dark" ? "☀️" : "🌙";
+    if (btn) {
+      const iconId = mode === "dark" ? "#i-sun" : "#i-moon";
+      btn.innerHTML = `<svg class="ico-svg" viewBox="0 0 24 24"><use href="${iconId}"/></svg>`;
+      btn.setAttribute("title", mode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode");
+    }
+
     const meta = $("metaThemeColor");
     if (meta) meta.setAttribute("content", mode === "dark" ? "#0f172a" : "#1d4ed8");
     try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
@@ -373,7 +426,7 @@
     try { localStorage.setItem(LANG_KEY, activeLang); } catch (_) {}
   }
 
-  /* ---------- PAGE NAVIGATION ---------- */
+  /* ---------- PAGE & CALC SWITCH ---------- */
   function switchPage(pageName) {
     const valid = ["calc", "dashboard", "guide", "legal"];
     activePage = valid.includes(pageName) ? pageName : "calc";
@@ -385,15 +438,11 @@
       btn.classList.toggle("active", btn.getAttribute("data-page") === activePage);
     });
 
-    if (activePage === "dashboard") {
-      renderDashboard();
-    } else if (activePage === "calc") {
-      recalc();
-    }
+    if (activePage === "dashboard") renderDashboard();
+    else if (activePage === "calc") recalc();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ---------- CALCULATOR SWITCH ---------- */
   function switchCalc(calcName) {
     const valid = ["truck", "wall", "slab", "finish"];
     activeCalc = valid.includes(calcName) ? calcName : "truck";
@@ -461,45 +510,62 @@
     const totalCft = L * W * H * trips;
     const totalBrass = totalCft / CFT_PER_BRASS;
     const totalCum = totalCft / CFT_PER_CUM;
-    const approxTon = (totalCum * density) / 1000;
+    const approxKg = totalCum * density;
+    const approxQtl = approxKg / 100;
+    const approxTon = approxKg / 1000;
 
     let matCost = 0;
     let unitLbl = "CFT";
     if (rateUnit === "cft") { matCost = totalCft * rate; unitLbl = "CFT"; }
     else if (rateUnit === "brass") { matCost = totalBrass * rate; unitLbl = "Brass"; }
-    else if (rateUnit === "cum") { matCost = totalCum * rate; unitLbl = "m³"; }
+    else if (rateUnit === "quintal") { matCost = approxQtl * rate; unitLbl = "Quintal"; }
     else if (rateUnit === "ton") { matCost = approxTon * rate; unitLbl = "Ton"; }
+    else if (rateUnit === "cum") { matCost = totalCum * rate; unitLbl = "m³"; }
 
     const grand = matCost + extra;
     const badge = `${lf}'${li}" × ${wf}'${wi}" × ${hf}'${hi}"${adjIn ? (adjIn > 0 ? ` (+${adjIn}")` : ` (${adjIn}")`) : ""}`;
 
+    const qtlRounded = Math.round(approxQtl);
+    const loadWord = trips > 1 ? `${trips} loads` : "this load";
+    const safeMat = escHtml(mat.short);
+
+    let explainHtml = "";
+    if (activeLang === "hi") {
+      explainHtml = `<strong>सरल भाषा में:</strong> ${trips > 1 ? `इन ${trips} गाड़ियों` : "इस गाड़ी"} में लगभग <strong>${fmtNum(totalCft, 1)} CFT</strong> (${fmtNum(totalBrass, 2)} ब्रास) ${safeMat} है — अनुमानित वजन करीब <strong>${qtlRounded} क्विंटल (~${fmtNum(approxTon, 2)} टन)</strong> और कुल खर्च लगभग <strong>${fmtINR(grand)}</strong>।`;
+    } else if (activeLang === "hinglish") {
+      explainHtml = `<strong>Seedhi Bhasha Mein:</strong> ${trips > 1 ? `In ${trips} gaadiyon` : "Is trolley/truck"} mein <strong>${fmtNum(totalCft, 1)} CFT</strong> (${fmtNum(totalBrass, 2)} Brass) ${safeMat} hai — andazan wajan <strong>~${qtlRounded} Quintal (~${fmtNum(approxTon, 2)} Ton)</strong> aur kharcha kareeb <strong>${fmtINR(grand)}</strong>.`;
+    } else {
+      explainHtml = `<strong>Simple Words:</strong> Total ${loadWord} hold <strong>${fmtNum(totalCft, 1)} CFT</strong> (${fmtNum(totalBrass, 2)} Brass) of ${safeMat} — roughly <strong>${qtlRounded} Quintal (~${fmtNum(approxTon, 2)} Ton)</strong>, costing around <strong>${fmtINR(grand)}</strong>.`;
+    }
+
     const rows = [
       {
         item: `${mat.label} (${trips} Load${trips > 1 ? "s" : ""})`,
-        qty: `${fmtNum(totalCft, 2)} CFT (${fmtNum(totalBrass, 2)} Brass)`,
+        qty: `${fmtNum(totalCft, 2)} CFT • ${fmtNum(totalBrass, 2)} Brass • ~${qtlRounded} Qtl`,
         rate: `₹${fmtNum(rate, 2)} / ${unitLbl}`,
         amt: matCost
       }
     ];
     if (extra > 0) {
-      rows.push({ item: "Transport / Unloading Charges", qty: "Fixed", rate: "—", amt: extra });
+      rows.push({ item: "Transport / Unloading", qty: "Fixed", rate: "—", amt: extra });
     }
 
     return {
       type: "truck",
       title: "Truck / Trolley Material Load Estimate",
-      visualTitle: "📐 Visual Load Box Preview",
+      visualTitle: "Visual Load Box Preview",
       visualBadge: badge,
-      dims: `Size: ${fmtNum(L, 2)} ft × ${fmtNum(W, 2)} ft × ${fmtNum(H, 2)} ft${trips > 1 ? ` × ${trips} trips` : ""} | Approx. Weight: ~${fmtNum(approxTon, 2)} Ton (@ ${density} kg/m³)`,
+      dims: `Size: ${fmtNum(L, 2)} ft × ${fmtNum(W, 2)} ft × ${fmtNum(H, 2)} ft${trips > 1 ? ` × ${trips} trips` : ""} | Approx. Weight: ~${qtlRounded} Quintal (~${fmtNum(approxTon, 2)} Ton)`,
       kpis: [
-        { lbl: "Total CFT", val: fmtNum(totalCft, 2) },
-        { lbl: "Total Brass", val: fmtNum(totalBrass, 2) },
-        { lbl: "Cubic Meter", val: `${fmtNum(totalCum, 2)} m³` },
-        { lbl: `Est. Cost (~${fmtNum(approxTon, 1)}T)`, val: fmtINR(grand) }
+        { lbl: "Total CFT", val: fmtNum(totalCft, 2), sub: `${fmtNum(totalBrass, 2)} Brass` },
+        { lbl: "Est. Weight", val: `~${qtlRounded} Qtl`, sub: `~${fmtNum(approxTon, 2)} Ton (approx.)` },
+        { lbl: "Volume (m³)", val: `${fmtNum(totalCum, 2)} m³`, sub: "1 m³ = 35.31 CFT" },
+        { lbl: "Est. Cost", val: fmtINR(grand), sub: `@ ₹${fmtNum(rate, 0)} / ${unitLbl}` }
       ],
+      explainHtml,
       rows,
       grand,
-      note: "1 Brass = 100 CFT • 1 m³ = 35.3147 CFT. Actual weight varies with moisture, compaction, and stone size.",
+      note: "1 Brass = 100 CFT • 1 Ton = 10 Quintal (1,000 kg) • 1 m³ = 35.3147 CFT. Actual weight varies with moisture & material size — use a weighbridge for exact trade weight.",
       draw: { mode: "truck", L, W, H, adjIn, top: mat.top, left: mat.left, right: mat.right, trips }
     };
   }
@@ -538,26 +604,37 @@
     const costCement = cementBags * rateCement;
     const costSand = sandCft * rateSand;
     const grand = costBrick + costCement + costSand;
+    const unitWord = brickKey === "aac" ? "AAC blocks" : "bricks";
+
+    let explainHtml = "";
+    if (activeLang === "hi") {
+      explainHtml = `<strong>सरल भाषा में:</strong> ${len}×${hei} फुट दीवार (${thickIn}" मोटी) के लिए करीब <strong>${totalBricks.toLocaleString("en-IN")} ${brickKey === "aac" ? "ब्लॉक" : "ईंट"}</strong>, <strong>${cementBags} बोरी सीमेंट</strong> और <strong>${fmtNum(sandCft, 1)} CFT रेत</strong> लगेगी (अनुमानित खर्च ~<strong>${fmtINR(grand)}</strong>)।`;
+    } else if (activeLang === "hinglish") {
+      explainHtml = `<strong>Seedhi Bhasha Mein:</strong> ${len}×${hei} ft deewar (${thickIn}" moti) mein kareeb <strong>${totalBricks.toLocaleString("en-IN")} ${brickKey === "aac" ? "blocks" : "eent"}</strong>, <strong>${cementBags} bori cement</strong> aur <strong>${fmtNum(sandCft, 1)} CFT ret</strong> lagegi (kharcha ~<strong>${fmtINR(grand)}</strong>).`;
+    } else {
+      explainHtml = `<strong>Simple Words:</strong> A ${len}×${hei} ft wall (${thickIn}" thick) needs roughly <strong>${totalBricks.toLocaleString("en-IN")} ${unitWord}</strong>, <strong>${cementBags} cement bags</strong>, and <strong>${fmtNum(sandCft, 1)} CFT sand</strong> (~<strong>${fmtINR(grand)}</strong>).`;
+    }
 
     return {
       type: "wall",
-      title: "Brick Wall & Mortar Material Estimate",
-      visualTitle: "🧱 Visual Wall Elevation Preview",
+      title: "Brick Wall & Mortar Estimate",
+      visualTitle: "Visual Wall Elevation Preview",
       visualBadge: `${len} ft × ${hei} ft (${thickIn}")`,
-      dims: `Gross: ${fmtNum(grossSqFt, 1)} sq.ft | Openings: −${fmtNum(open, 1)} sq.ft | Net Wall: ${fmtNum(netSqFt, 1)} sq.ft (${fmtNum(wallVolCft, 1)} CFT) | Mix 1:${sandPart}`,
+      dims: `Gross: ${fmtNum(grossSqFt, 1)} sq.ft | Openings: −${fmtNum(open, 1)} sq.ft | Net Wall: ${fmtNum(netSqFt, 1)} sq.ft | Mix 1:${sandPart}`,
       kpis: [
-        { lbl: brickKey === "aac" ? "AAC Blocks" : "Total Bricks", val: totalBricks.toLocaleString("en-IN") },
-        { lbl: "Cement (50kg)", val: `${cementBags} Bags` },
-        { lbl: "Mortar Sand", val: `${fmtNum(sandCft, 1)} CFT` },
-        { lbl: "Est. Cost", val: fmtINR(grand) }
+        { lbl: brickKey === "aac" ? "AAC Blocks" : "Total Bricks", val: totalBricks.toLocaleString("en-IN"), sub: `Incl. ${wastePct}% waste` },
+        { lbl: "Cement (50kg)", val: `${cementBags} Bags`, sub: `Mortar mix 1:${sandPart}` },
+        { lbl: "Mortar Sand", val: `${fmtNum(sandCft, 1)} CFT`, sub: `${fmtNum(sandCft / 100, 2)} Brass` },
+        { lbl: "Est. Cost", val: fmtINR(grand), sub: "Material estimate" }
       ],
+      explainHtml,
       rows: [
         { item: `${spec.label} (+${wastePct}% waste)`, qty: `${totalBricks.toLocaleString("en-IN")} Nos`, rate: `₹${fmtNum(rateBrick, 2)} / pc`, amt: costBrick },
         { item: `Cement (50kg Bags, Mix 1:${sandPart})`, qty: `${cementBags} Bags`, rate: `₹${fmtNum(rateCement, 0)} / bag`, amt: costCement },
         { item: "Sand / Ret for Mortar", qty: `${fmtNum(sandCft, 2)} CFT (${fmtNum(sandCft / 100, 2)} Brass)`, rate: `₹${fmtNum(rateSand, 2)} / CFT`, amt: costSand }
       ],
       grand,
-      note: "Uses 1.33 dry mortar factor plus selected wastage %. Actual consumption varies with joint thickness and brick dimensions.",
+      note: "Uses 1.33 dry mortar shrinkage factor and selected wastage %. Real site use varies slightly by brick size & joint thickness.",
       draw: { mode: "wall", len, hei, thickIn, open, brickKey }
     };
   }
@@ -593,15 +670,25 @@
     const costSteel = steelKg * rSteel;
     const grand = costCement + costSand + costAgg + costSteel;
 
+    const steelNote = incSteel ? ` & ~${fmtNum(steelKg, 0)} kg steel` : "";
+    let explainHtml = "";
+    if (activeLang === "hi") {
+      explainHtml = `<strong>सरल भाषा में:</strong> ${len}×${wid} फुट (${thickIn}" मोटी) छत के लिए करीब <strong>${cementBags} बोरी सीमेंट</strong>, <strong>${fmtNum(sandCft, 0)} CFT रेत</strong>, <strong>${fmtNum(aggCft, 0)} CFT बजरी</strong>${incSteel ? ` और ~<strong>${fmtNum(steelKg, 0)} kg सरिया</strong>` : ""} लगेगा (~<strong>${fmtINR(grand)}</strong>)।`;
+    } else if (activeLang === "hinglish") {
+      explainHtml = `<strong>Seedhi Bhasha Mein:</strong> ${len}×${wid} ft (${thickIn}" moti) chhat mein kareeb <strong>${cementBags} bori cement</strong>, <strong>${fmtNum(sandCft, 0)} CFT ret</strong>, <strong>${fmtNum(aggCft, 0)} CFT bajri</strong>${incSteel ? ` aur ~<strong>${fmtNum(steelKg, 0)} kg sariya</strong>` : ""} lagega (~<strong>${fmtINR(grand)}</strong>).`;
+    } else {
+      explainHtml = `<strong>Simple Words:</strong> A ${len}×${wid} ft slab (${thickIn}" thick, ${escHtml(grade.name.split(" ")[0])}) needs approx. <strong>${cementBags} cement bags</strong>, <strong>${fmtNum(sandCft, 0)} CFT sand</strong>, <strong>${fmtNum(aggCft, 0)} CFT bajri</strong>${escHtml(steelNote)} (~<strong>${fmtINR(grand)}</strong>).`;
+    }
+
     const rows = [
-      { item: `Cement (${grade.name}, 50kg Bags)`, qty: `${cementBags} Bags`, rate: `₹${fmtNum(rCement, 0)} / bag`, amt: costCement },
+      { item: `Cement (${grade.name}, 50kg)`, qty: `${cementBags} Bags`, rate: `₹${fmtNum(rCement, 0)} / bag`, amt: costCement },
       { item: "Coarse River Sand", qty: `${fmtNum(sandCft, 1)} CFT (${fmtNum(sandCft / 100, 2)} Brass)`, rate: `₹${fmtNum(rSand, 2)} / CFT`, amt: costSand },
       { item: "Aggregate / Bajri (10–20mm)", qty: `${fmtNum(aggCft, 1)} CFT (${fmtNum(aggCft / 100, 2)} Brass)`, rate: `₹${fmtNum(rAgg, 2)} / CFT`, amt: costAgg }
     ];
     if (incSteel) {
       rows.push({
-        item: `Approx. Steel / Rebar (@ ${steelKgPerCum} kg/m³)`,
-        qty: `${fmtNum(steelKg, 0)} kg`,
+        item: `Approx. Steel / Sariya (@ ${steelKgPerCum} kg/m³)`,
+        qty: `${fmtNum(steelKg, 0)} kg (${fmtNum(steelKg / 100, 2)} Qtl)`,
         rate: `₹${fmtNum(rSteel, 0)} / kg`,
         amt: costSteel
       });
@@ -610,18 +697,19 @@
     return {
       type: "slab",
       title: "Concrete Slab / Roof Material Estimate",
-      visualTitle: "🏗️ Visual 3D Slab Preview",
+      visualTitle: "Visual 3D Slab Preview",
       visualBadge: `${len} ft × ${wid} ft × ${thickIn}" (${grade.name.split(" ")[0]})`,
-      dims: `Area: ${fmtNum(areaSqFt, 1)} sq.ft | Wet Volume: ${fmtNum(wetVolCft, 1)} CFT (${fmtNum(wetVolCum, 2)} m³) | Dry factor 1.54 + ${wastePct}%`,
+      dims: `Area: ${fmtNum(areaSqFt, 1)} sq.ft | Wet Vol: ${fmtNum(wetVolCft, 1)} CFT (${fmtNum(wetVolCum, 2)} m³) | Dry factor 1.54 + ${wastePct}%`,
       kpis: [
-        { lbl: "Cement (50kg)", val: `${cementBags} Bags` },
-        { lbl: "Sand", val: `${fmtNum(sandCft, 0)} CFT` },
-        { lbl: "Aggregate", val: `${fmtNum(aggCft, 0)} CFT` },
-        { lbl: incSteel ? `Cost (~${fmtNum(steelKg, 0)}kg steel)` : "Est. Cost", val: fmtINR(grand) }
+        { lbl: "Cement (50kg)", val: `${cementBags} Bags`, sub: grade.name.split(" ")[0] },
+        { lbl: "Sand (Ret)", val: `${fmtNum(sandCft, 0)} CFT`, sub: `${fmtNum(sandCft / 100, 2)} Brass` },
+        { lbl: "Bajri / Agg", val: `${fmtNum(aggCft, 0)} CFT`, sub: `${fmtNum(aggCft / 100, 2)} Brass` },
+        { lbl: "Est. Cost", val: fmtINR(grand), sub: incSteel ? `Incl. ~${fmtNum(steelKg, 0)}kg steel` : "Without steel" }
       ],
+      explainHtml,
       rows,
       grand,
-      note: "Steel weight is a planning thumb rule only. Confirm slab thickness, concrete grade, and bar spacing with a licensed civil engineer.",
+      note: "Steel weight is a thumb rule only. Always verify slab thickness, concrete grade & steel spacing with a licensed civil engineer before casting.",
       draw: { mode: "slab", len, wid, thickIn, incSteel }
     };
   }
@@ -649,26 +737,45 @@
     const paintArea = wallSqFt + ceilSqFt;
 
     const paintLitres = mode === "tile" ? 0 : (paintArea * coats) / 120;
+    const buyPaintL = Math.ceil(paintLitres);
     const puttyKg = (incPutty && mode !== "tile") ? Math.ceil(paintArea / 15) : 0;
     const tileReqSqFt = mode === "paint" ? 0 : floorSqFt * (1 + wastePct / 100);
     const tileCount = mode === "paint" ? 0 : Math.ceil(tileReqSqFt / tile.area);
 
-    const costPaint = Math.ceil(paintLitres) * rPaint;
+    const costPaint = buyPaintL * rPaint;
     const costPutty = puttyKg * rPutty;
     const costTile = tileReqSqFt * rTile;
     const grand = costPaint + costPutty + costTile;
 
+    let explainHtml = "";
+    if (activeLang === "hi") {
+      const parts = [];
+      if (mode !== "tile") parts.push(`<strong>${buyPaintL} लीटर पेंट</strong>${incPutty ? ` व <strong>${puttyKg} kg पुट्टी</strong>` : ""}`);
+      if (mode !== "paint") parts.push(`<strong>${tileCount} टाइल (${tile.label})</strong>`);
+      explainHtml = `<strong>सरल भाषा में:</strong> ${len}×${wid} फुट कमरे के लिए लगभग ${parts.join(" और ")} लगेंगे — अनुमानित खर्च ~<strong>${fmtINR(grand)}</strong>।`;
+    } else if (activeLang === "hinglish") {
+      const parts = [];
+      if (mode !== "tile") parts.push(`<strong>${buyPaintL} L paint</strong>${incPutty ? ` & <strong>${puttyKg} kg putty</strong>` : ""}`);
+      if (mode !== "paint") parts.push(`<strong>${tileCount} tiles (${tile.label})</strong>`);
+      explainHtml = `<strong>Seedhi Bhasha Mein:</strong> ${len}×${wid} ft room ke liye lagbhag ${parts.join(" aur ")} lagengi — andazan kharcha ~<strong>${fmtINR(grand)}</strong>.`;
+    } else {
+      const parts = [];
+      if (mode !== "tile") parts.push(`<strong>${buyPaintL} L paint</strong>${incPutty ? ` and <strong>${puttyKg} kg putty</strong>` : ""}`);
+      if (mode !== "paint") parts.push(`<strong>${tileCount} tiles (${tile.label})</strong>`);
+      explainHtml = `<strong>Simple Words:</strong> This ${len}×${wid} ft room needs about ${parts.join(" plus ")} (~<strong>${fmtINR(grand)}</strong>).`;
+    }
+
     const rows = [];
     if (mode !== "tile") {
       rows.push({
-        item: `Interior Paint (${coats} Coat${coats > 1 ? "s" : ""}, ~120 sq.ft/L/coat)`,
-        qty: `${fmtNum(paintLitres, 1)} L (Buy ${Math.ceil(paintLitres)} L)`,
+        item: `Interior Paint (${coats} Coat${coats > 1 ? "s" : ""})`,
+        qty: `${fmtNum(paintLitres, 1)} L (Buy ${buyPaintL} L)`,
         rate: `₹${fmtNum(rPaint, 0)} / L`,
         amt: costPaint
       });
       if (incPutty) {
         rows.push({
-          item: "Wall Putty (2 Coats, ~15 sq.ft/kg)",
+          item: "Wall Putty (2 Coats)",
           qty: `${puttyKg} kg`,
           rate: `₹${fmtNum(rPutty, 0)} / kg`,
           amt: costPutty
@@ -678,7 +785,7 @@
     if (mode !== "paint") {
       rows.push({
         item: `Floor Tiles ${tile.label} (+${wastePct}% waste)`,
-        qty: `${fmtNum(tileReqSqFt, 1)} sq.ft (~${tileCount} tiles)`,
+        qty: `${fmtNum(tileReqSqFt, 1)} sq.ft (~${tileCount} pcs)`,
         rate: `₹${fmtNum(rTile, 0)} / sq.ft`,
         amt: costTile
       });
@@ -687,23 +794,36 @@
     return {
       type: "finish",
       title: "Room Paint, Putty & Floor Tile Estimate",
-      visualTitle: "🎨 Visual Room Floor Plan",
+      visualTitle: "Visual Room Floor Plan",
       visualBadge: `${len} ft × ${wid} ft × ${hei} ft`,
       dims: `Floor: ${fmtNum(floorSqFt, 1)} sq.ft | Net Walls: ${fmtNum(wallSqFt, 1)} sq.ft${incCeil ? ` | Ceiling: ${fmtNum(ceilSqFt, 1)} sq.ft` : ""}`,
       kpis: [
-        { lbl: mode === "tile" ? "Floor Area" : "Paint Needed", val: mode === "tile" ? `${fmtNum(floorSqFt, 0)} ft²` : `${Math.ceil(paintLitres)} L` },
-        { lbl: "Wall Putty", val: (incPutty && mode !== "tile") ? `${puttyKg} kg` : "—" },
-        { lbl: mode === "paint" ? "Paint Area" : `Tiles (${tile.label})`, val: mode === "paint" ? `${fmtNum(paintArea, 0)} ft²` : `${tileCount} pcs` },
-        { lbl: "Est. Cost", val: fmtINR(grand) }
+        {
+          lbl: mode === "tile" ? "Floor Area" : "Paint Needed",
+          val: mode === "tile" ? `${fmtNum(floorSqFt, 0)} ft²` : `${buyPaintL} L`,
+          sub: mode === "tile" ? `${len}×${wid} ft room` : `${coats} coats`
+        },
+        {
+          lbl: "Wall Putty",
+          val: (incPutty && mode !== "tile") ? `${puttyKg} kg` : "—",
+          sub: (incPutty && mode !== "tile") ? "2 coats approx." : "Not included"
+        },
+        {
+          lbl: mode === "paint" ? "Paint Area" : `Tiles (${tile.label})`,
+          val: mode === "paint" ? `${fmtNum(paintArea, 0)} ft²` : `${tileCount} pcs`,
+          sub: mode === "paint" ? "Walls + ceiling" : `${fmtNum(tileReqSqFt, 1)} sq.ft`
+        },
+        { lbl: "Est. Cost", val: fmtINR(grand), sub: "Material estimate" }
       ],
+      explainHtml,
       rows,
       grand,
-      note: "Coverage assumes smooth primed walls (~120 sq.ft/L per coat). Rough plaster or dark-to-light repainting can need extra primer & paint.",
+      note: "Assumes ~120 sq.ft/L per coat on smooth primed walls and ~15 sq.ft/kg putty. Rough plaster may need extra material.",
       draw: { mode: "finish", len, wid, hei, tileCols: tile.cols, tileRows: tile.rows, showTile: mode !== "paint" }
     };
   }
 
-  /* ---------- RENDER LIVE RESULT & SLIP ---------- */
+  /* ---------- RENDER LIVE RESULT & MOBILE-FRIENDLY SLIP ---------- */
   function renderResult(res) {
     lastResult = res;
 
@@ -713,24 +833,30 @@
     for (let i = 0; i < 4; i++) {
       $(`kpi${i + 1}Lbl`).textContent = res.kpis[i].lbl;
       $(`kpi${i + 1}Val`).textContent = res.kpis[i].val;
+      if ($(`kpi${i + 1}Sub`)) $(`kpi${i + 1}Sub`).textContent = res.kpis[i].sub || "";
+    }
+
+    if ($("plainExplainText")) {
+      $("plainExplainText").innerHTML = res.explainHtml;
     }
 
     const site = $("siteName").value.trim();
     const ref = $("refNote").value.trim().toUpperCase();
-    const dateVal = $("estDate").value || localDateStr();
+    const isoDate = $("estDate").value || localDateStr();
+    const dispDate = formatINDate(isoDate);
 
     const rowsHtml = res.rows.map((r) => `
       <tr>
-        <td>${escHtml(r.item)}</td>
-        <td>${escHtml(r.qty)}</td>
-        <td class="num">${escHtml(r.rate)}</td>
-        <td class="num">${fmtINR(r.amt)}</td>
+        <td class="col-item">${escHtml(r.item)}</td>
+        <td class="col-qty">${escHtml(r.qty)}</td>
+        <td class="col-rate num">${escHtml(r.rate)}</td>
+        <td class="col-amt num">${fmtINR(r.amt)}</td>
       </tr>
     `).join("");
 
     $("estimateSheet").innerHTML = `
       <div class="slip-legal-banner">
-        Approximate Planning Estimate Only &mdash; Not an Official Weighbridge Slip or Tax Invoice
+        Approximate Estimate Only &mdash; Not an Official Weighbridge Slip or GST Bill
       </div>
       <div class="slip-head">
         <div>
@@ -738,7 +864,7 @@
           <span>${escHtml(res.title)}</span>
         </div>
         <div class="slip-meta">
-          <div><strong>Date:</strong> ${escHtml(dateVal)}</div>
+          <div><strong>Date:</strong> ${escHtml(dispDate)}</div>
           ${site ? `<div><strong>Site/Party:</strong> ${escHtml(site)}</div>` : ""}
           ${ref ? `<div><strong>Ref/Vehicle:</strong> ${escHtml(ref)}</div>` : ""}
         </div>
@@ -763,7 +889,7 @@
       </table>
       <div class="slip-foot">
         <strong>Note:</strong> ${escHtml(res.note)}<br />
-        Please verify physical quantities &amp; market rates before purchase or billing. Free tool: <strong>sahilansari-ui.github.io/buildcalc/</strong>
+        Always verify physical quantities &amp; rates before purchase. Free tool: <strong>sahilansari-ui.github.io/buildcalc/</strong>
       </div>
     `;
 
@@ -786,14 +912,13 @@
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const cw = Math.max(280, Math.floor(canvas.getBoundingClientRect().width) || 640);
-    const ch = 215;
+    const ch = 210;
     canvas.width = cw * dpr;
     canvas.height = ch * dpr;
 
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Background + subtle drafting grid
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, cw, ch);
     ctx.strokeStyle = gridColor;
@@ -819,7 +944,7 @@
       const dy = W * sx * 0.85;
       const dz = d.mode === "slab"
         ? Math.max(16, Math.min(44, (d.thickIn || 5) * 4.2))
-        : Math.max(20, Math.min(72, H * sx * 1.4));
+        : Math.max(20, Math.min(70, H * sx * 1.4));
 
       const iso = (x, y, z) => ({
         x: cx + (x - y) * 0.866,
@@ -834,14 +959,12 @@
       const fillLeft = d.mode === "truck" ? d.left : "#64748b";
       const fillRight = d.mode === "truck" ? d.right : "#475569";
 
-      // Soft ground shadow
       ctx.fillStyle = isDark ? "rgba(0,0,0,0.45)" : "rgba(15,23,42,0.12)";
       ctx.beginPath();
       ctx.moveTo(p0.x, p0.y + 8); ctx.lineTo(p1.x, p1.y + 8);
       ctx.lineTo(p2.x, p2.y + 8); ctx.lineTo(p3.x, p3.y + 8);
       ctx.closePath(); ctx.fill();
 
-      // Faces
       ctx.fillStyle = fillLeft;
       ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(t2.x, t2.y); ctx.lineTo(t3.x, t3.y); ctx.closePath(); ctx.fill();
 
@@ -851,7 +974,6 @@
       ctx.fillStyle = fillTop;
       ctx.beginPath(); ctx.moveTo(t0.x, t0.y); ctx.lineTo(t1.x, t1.y); ctx.lineTo(t2.x, t2.y); ctx.lineTo(t3.x, t3.y); ctx.closePath(); ctx.fill();
 
-      // Optional rebar mesh on slab
       if (d.mode === "slab" && d.incSteel) {
         ctx.strokeStyle = "#d97706";
         ctx.lineWidth = 1.2;
@@ -867,7 +989,6 @@
         }
       }
 
-      // Heap mound overlay when extra heap inches entered
       if (d.mode === "truck" && d.adjIn > 0) {
         const apex = iso(0, 0, dz + Math.min(20, d.adjIn * 1.4));
         ctx.fillStyle = "rgba(255,255,255,0.28)";
@@ -876,14 +997,12 @@
         ctx.lineTo(t3.x, t3.y); ctx.closePath(); ctx.fill();
       }
 
-      // Crisp edges
       ctx.strokeStyle = outlineColor;
       ctx.lineWidth = 1.5;
       [[p3, p2], [p2, p1], [t0, t1], [t1, t2], [t2, t3], [t3, t0], [p3, t3], [p2, t2], [p1, t1]].forEach(([a, b]) => {
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       });
 
-      // Dimension Labels
       ctx.font = "700 12px system-ui, -apple-system, sans-serif";
       ctx.textAlign = "center";
       ctx.fillStyle = textAmber;
@@ -903,7 +1022,7 @@
       const ratio = d.len / d.hei;
       let rw = Math.min(cw - 120, 320);
       let rh = rw / Math.max(0.8, Math.min(ratio, 4.2));
-      if (rh > 125) { rh = 125; rw = Math.min(cw - 120, rh * Math.min(ratio, 4.2)); }
+      if (rh > 122) { rh = 122; rw = Math.min(cw - 120, rh * Math.min(ratio, 4.2)); }
       const x0 = (cw - rw) / 2;
       const y0 = (ch - rh) / 2 - 6;
 
@@ -960,7 +1079,7 @@
       const ratio = d.len / d.wid;
       let rw = Math.min(cw - 140, 260);
       let rh = rw / Math.max(0.7, Math.min(ratio, 2.8));
-      if (rh > 125) { rh = 125; rw = Math.min(cw - 140, rh * Math.min(ratio, 2.8)); }
+      if (rh > 122) { rh = 122; rw = Math.min(cw - 140, rh * Math.min(ratio, 2.8)); }
       const x0 = (cw - rw) / 2;
       const y0 = (ch - rh) / 2 - 4;
 
@@ -1011,29 +1130,45 @@
   }
 
   /* ---------- WHATSAPP / COPY SUMMARY ---------- */
-  function buildSummaryText(res = lastResult, meta = null) {
-    if (!res) return "";
-    const site = meta ? (meta.site || "") : $("siteName").value.trim();
-    const ref = meta ? (meta.ref || "") : $("refNote").value.trim().toUpperCase();
-    const dateVal = meta ? (meta.date || localDateStr()) : ($("estDate").value || localDateStr());
+  function buildSummaryText() {
+    if (!lastResult) return "";
+    const site = $("siteName").value.trim();
+    const ref = $("refNote").value.trim().toUpperCase();
+    const dispDate = formatINDate($("estDate").value || localDateStr());
 
     const lines = [
-      `*BuildCalc Pro — ${res.title}*`,
-      `_(Approximate Planning Estimate Only — Not an Official Bill or Weighbridge Slip)_`,
-      `Date: ${dateVal}${site ? ` | Site: ${site}` : ""}${ref ? ` | Ref: ${ref}` : ""}`,
-      `${res.dims}`,
+      `*BuildCalc Pro — ${lastResult.title}*`,
+      `_(Approximate Estimate Only — Not an Official Bill or Weighbridge Slip)_`,
+      `Date: ${dispDate}${site ? ` | Site: ${site}` : ""}${ref ? ` | Ref: ${ref}` : ""}`,
+      `${lastResult.dims}`,
       "------------------------"
     ];
-    (res.rows || []).forEach((r) => {
+    (lastResult.rows || []).forEach((r) => {
       lines.push(`• ${r.item}: ${r.qty} = ${fmtINR(r.amt)}`);
     });
     lines.push("------------------------");
-    lines.push(`*Estimated Total: ${fmtINR(res.grand)}*`);
-    lines.push("Calculated free at https://sahilansari-ui.github.io/buildcalc/");
+    lines.push(`*Estimated Total: ${fmtINR(lastResult.grand)}*`);
+    lines.push("Free tool: https://sahilansari-ui.github.io/buildcalc/");
     return lines.join("\n");
   }
 
-  /* ---------- LOCAL STORAGE HISTORY & DAILY DASHBOARD ---------- */
+  /* ---------- SHARE APP (NATIVE PHONE SHEET OR COPY FALLBACK) ---------- */
+  function shareApp() {
+    const shareData = {
+      title: "BuildCalc Pro — Free Construction Calculator",
+      text: "Check Truck/Trolley CFT, Brass, Quintal, Bricks, Cement, Concrete Slab, Paint & Tiles easily — free & no login.",
+      url: "https://sahilansari-ui.github.io/buildcalc/"
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(() => {});
+    } else {
+      copyTextSafe(`${shareData.text}\n${shareData.url}`).then(() => {
+        showToast("App link copied — paste on WhatsApp!");
+      });
+    }
+  }
+
+  /* ---------- DAILY DASHBOARD & LOCAL HISTORY ---------- */
   function loadHistory() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1055,7 +1190,7 @@
     const todaySum = todayItems.reduce((s, it) => s + (Number(it.grand) || 0), 0);
 
     if ($("navSavedCount")) $("navSavedCount").textContent = String(arr.length);
-    if ($("miniTodayDate")) $("miniTodayDate").textContent = `Today (${today})`;
+    if ($("miniTodayDate")) $("miniTodayDate").textContent = `Today (${formatINDate(today)})`;
     if ($("miniTodayCount")) $("miniTodayCount").textContent = String(todayItems.length);
     if ($("miniTodayValue")) $("miniTodayValue").textContent = `${fmtINR(todaySum)} total estimate`;
   }
@@ -1074,7 +1209,7 @@
     $("dashTotalCount").textContent = String(arr.length);
     $("dashTotalValue").textContent = fmtINR(totalSum);
 
-    // 1. Last 7 Days Bar Chart
+    // 7-day bar chart
     const days = [];
     for (let i = 6; i >= 0; i--) {
       const d = new Date();
@@ -1097,7 +1232,7 @@
       `;
     }).join("");
 
-    // 2. Category Breakdown
+    // Breakdown by calculator
     const catTotals = { truck: 0, wall: 0, slab: 0, finish: 0 };
     const catCounts = { truck: 0, wall: 0, slab: 0, finish: 0 };
     arr.forEach((it) => {
@@ -1120,7 +1255,7 @@
       `;
     }).join("");
 
-    // 3. Filtered Table
+    // Table with filters
     const filterType = $("dashFilterType").value;
     const filterDate = $("dashFilterDate").value;
     const query = $("dashSearch").value.trim().toLowerCase();
@@ -1142,7 +1277,7 @@
       wrap.innerHTML = `
         <div class="empty-state">
           <strong>No saved estimates yet</strong>
-          <span>Go to Calculators and click "Save to Dashboard" to track daily entries here.</span>
+          <span>Go to Calculators and click "Save" to track daily entries here.</span>
         </div>
       `;
       return;
@@ -1151,7 +1286,7 @@
       wrap.innerHTML = `
         <div class="empty-state">
           <strong>No entries match your filters</strong>
-          <span>Try clearing the date filter or search text.</span>
+          <span>Try clearing the date filter or search box.</span>
         </div>
       `;
       return;
@@ -1159,7 +1294,7 @@
 
     const bodyRows = filtered.map(({ item, origIdx }) => `
       <tr>
-        <td style="white-space:nowrap;">${escHtml(item.date || "")}</td>
+        <td style="white-space:nowrap;">${escHtml(formatINDate(item.date || ""))}</td>
         <td><span class="type-badge">${escHtml(CALC_LABELS[item.calc] || item.calc || "Estimate")}</span></td>
         <td>
           <strong>${escHtml(item.label || "Estimate")}</strong>
@@ -1204,7 +1339,7 @@
     };
     const header = ["Date", "Calculator", "Label", "Site/Party", "Ref/Vehicle", "Summary", "Est Total (INR)"];
     const rows = arr.map((it) => [
-      it.date || "",
+      formatINDate(it.date || ""),
       CALC_LABELS[it.calc] || it.calc || "",
       it.label || "",
       it.site || "",
@@ -1223,7 +1358,7 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast("CSV exported successfully!");
+    showToast("CSV exported!");
   }
 
   /* ---------- SNAPSHOT / RESTORE / RESET ---------- */
@@ -1260,33 +1395,33 @@
       else el.value = String(def[id]);
     });
     recalc();
-    showToast(`${CALC_LABELS[activeCalc]} reset to default values.`);
+    showToast(`${CALC_LABELS[activeCalc]} reset!`);
   }
 
   /* ---------- INIT ---------- */
   function init() {
-    // Saved theme & language
     let savedTheme = "light";
     let savedLang = "en";
     try {
       savedTheme = localStorage.getItem(THEME_KEY) || "light";
       savedLang = localStorage.getItem(LANG_KEY) || "en";
     } catch (_) {}
+
     applyTheme(savedTheme);
     applyLanguage(savedLang);
 
     if ($("estDate") && !$("estDate").value) $("estDate").value = localDateStr();
 
-    // Theme toggle
     on($("themeToggleBtn"), "click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
       applyTheme(cur === "dark" ? "light" : "dark");
     });
 
-    // Language select
-    on($("langSelect"), "change", (e) => applyLanguage(e.target.value));
+    on($("langSelect"), "change", (e) => {
+      applyLanguage(e.target.value);
+      recalc(); // update plain-language box in chosen language immediately
+    });
 
-    // Ecosystem dropdown
     const eco = $("ecoDropdown");
     on($("ecoBtn"), "click", (e) => {
       e.stopPropagation();
@@ -1295,7 +1430,6 @@
     document.addEventListener("click", () => { if (eco) eco.classList.remove("open"); });
     on(eco, "click", (e) => e.stopPropagation());
 
-    // Page navigation tabs & shortcut links
     document.querySelectorAll(".page-tab").forEach((btn) => {
       on(btn, "click", () => switchPage(btn.getAttribute("data-page")));
     });
@@ -1306,12 +1440,10 @@
       });
     });
 
-    // 4 Calculator cards
     document.querySelectorAll(".calc-card-btn").forEach((btn) => {
       on(btn, "click", () => switchCalc(btn.getAttribute("data-calc")));
     });
 
-    // Collapsible optional card
     document.querySelectorAll("[data-toggle-panel]").forEach((head) => {
       on(head, "click", () => {
         const card = head.closest(".card");
@@ -1319,7 +1451,6 @@
       });
     });
 
-    // Truck presets
     document.querySelectorAll("[data-truck-preset]").forEach((btn) => {
       on(btn, "click", () => {
         const p = TRUCK_PRESETS[btn.getAttribute("data-truck-preset")];
@@ -1330,7 +1461,6 @@
       });
     });
 
-    // Wall presets
     document.querySelectorAll("[data-wall-preset]").forEach((btn) => {
       on(btn, "click", () => {
         const p = WALL_PRESETS[btn.getAttribute("data-wall-preset")];
@@ -1341,7 +1471,6 @@
       });
     });
 
-    // Slab presets
     document.querySelectorAll("[data-slab-preset]").forEach((btn) => {
       on(btn, "click", () => {
         const p = SLAB_PRESETS[btn.getAttribute("data-slab-preset")];
@@ -1352,14 +1481,12 @@
       });
     });
 
-    // Material density sync
     on($("trMat"), "change", () => {
       const m = MATERIAL_INFO[$("trMat").value];
       if (m && $("trDensity")) $("trDensity").value = String(m.density);
       recalc();
     });
 
-    // Live calculation on any calculator input
     TRACKED_IDS.forEach((id) => {
       if (id === "trMat") return;
       const el = $(id);
@@ -1371,7 +1498,6 @@
       on($(id), "change", recalc);
     });
 
-    // Action buttons
     on($("saveEstBtn"), "click", () => {
       if (!lastResult) return;
       const arr = loadHistory();
@@ -1391,18 +1517,18 @@
         snapshot: snapshotInputs()
       });
       saveHistory(arr.slice(0, 100));
-      showToast("Saved to Daily Dashboard!");
+      showToast("Saved to Dashboard!");
     });
 
     on($("copyWaBtn"), "click", () => {
       const txt = buildSummaryText();
       copyTextSafe(txt);
       window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
-      showToast("WhatsApp message prepared!");
+      showToast("WhatsApp slip ready!");
     });
 
     on($("copyTextBtn"), "click", () => {
-      copyTextSafe(buildSummaryText()).then(() => showToast("Summary text copied!"));
+      copyTextSafe(buildSummaryText()).then(() => showToast("Summary copied!"));
     });
 
     on($("printEstBtn"), "click", () => {
@@ -1410,9 +1536,9 @@
       window.print();
     });
 
+    on($("shareAppBtn"), "click", shareApp);
     on($("resetCalcBtn"), "click", resetActiveCalculator);
 
-    // Dashboard controls
     on($("dashFilterType"), "change", renderDashboard);
     on($("dashFilterDate"), "input", renderDashboard);
     on($("dashFilterDate"), "change", renderDashboard);
@@ -1424,7 +1550,7 @@
         showToast("Dashboard is already empty.");
         return;
       }
-      if (confirm("Delete all saved estimates from this browser?")) {
+      if (confirm("Delete all saved estimates from this device?")) {
         saveHistory([]);
         renderDashboard();
         showToast("All saved entries deleted.");
@@ -1439,7 +1565,7 @@
         const entry = arr[parseInt(loadBtn.getAttribute("data-load-idx"), 10)];
         if (entry && entry.snapshot) {
           applySnapshot(entry.snapshot, entry.calc);
-          showToast("Saved estimate loaded!");
+          showToast("Estimate loaded!");
         }
       } else if (delBtn) {
         const arr = loadHistory();
@@ -1453,7 +1579,6 @@
       }
     });
 
-    // PWA Install prompt
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -1467,19 +1592,16 @@
       if ($("installAppBtn")) $("installAppBtn").style.display = "none";
     });
 
-    // Register & auto-update Service Worker
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js")
         .then((reg) => { if (reg && reg.update) reg.update().catch(() => {}); })
         .catch(() => {});
     }
 
-    // Resize redraw
     window.addEventListener("resize", () => {
       if (lastResult && activePage === "calc") drawVisual(lastResult.draw);
     });
 
-    // Initial render
     updateMiniStats();
     recalc();
   }
